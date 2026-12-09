@@ -1,0 +1,1013 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>API Reference &#8212; fitsgroups 0.1.1.dev1+g5f859647a documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="_static/documentation_options.js?v=430049c5"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.16.1';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/versions.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'latest';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Change Log" href="changelog.html" />
+    <link rel="prev" title="User Guide" href="usage.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="0.1.1.dev1+g5f859647a" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">fitsgroups 0.1.1.dev1+g5f859647a documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="overview.html">
+    Overview
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="usage.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="changelog.html">
+    Change Log
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+          
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="overview.html">
+    Overview
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="usage.html">
+    User Guide
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="#">
+    API Reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="changelog.html">
+    Change Log
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"></div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">API Reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-fitsgroups">
+<span id="api-reference"></span><h1>API Reference<a class="headerlink" href="#module-fitsgroups" title="Link to this heading">#</a></h1>
+<p>Hierarchical Grouping Convention support for astropy.io.fits.</p>
+<p>Implements the FITS Hierarchical Grouping Convention
+(<a class="reference external" href="https://fits.gsfc.nasa.gov/registry/grouping.html">https://fits.gsfc.nasa.gov/registry/grouping.html</a>), which uses grouping
+tables to organize the HDUs of one or more FITS files into a hierarchy.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fitsgroups.open" title="fitsgroups.open"><code class="xref py py-obj docutils literal notranslate"><span class="pre">open</span></code></a></p></td>
+<td><p>Open a FITS file and restore the hierarchy defined by its grouping tables.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fitsgroups.HDUList" title="fitsgroups.HDUList"><code class="xref py py-obj docutils literal notranslate"><span class="pre">HDUList</span></code></a></p></td>
+<td><p>An <a class="reference external" href="https://docs.astropy.org/en/stable/io/fits/api/hdulists.html#astropy.io.fits.HDUList" title="(in Astropy v8.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">astropy.io.fits.HDUList</span></code></a> whose elements may be <a class="reference internal" href="#fitsgroups.HDUGroup" title="fitsgroups.HDUGroup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">HDUGroup</span></code></a> objects.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fitsgroups.HDUGroup" title="fitsgroups.HDUGroup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">HDUGroup</span></code></a></p></td>
+<td><p>A group of HDUs, stored in a FITS file as a grouping table.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fitsgroups.ExternalMember" title="fitsgroups.ExternalMember"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExternalMember</span></code></a></p></td>
+<td><p>Reference to a group member stored in a different FITS file.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fitsgroups.DuplicateHDUError" title="fitsgroups.DuplicateHDUError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">DuplicateHDUError</span></code></a></p></td>
+<td><p>Two different HDUs of the same file have the same EXTNAME and EXTVER.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fitsgroups.GroupingWarning" title="fitsgroups.GroupingWarning"><code class="xref py py-obj docutils literal notranslate"><span class="pre">GroupingWarning</span></code></a></p></td>
+<td><p>Issued when a grouping table cannot be fully interpreted.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="reading-files">
+<h2>Reading files<a class="headerlink" href="#reading-files" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="fitsgroups.open">
+<span class="sig-prename descclassname"><span class="pre">fitsgroups.</span></span><span class="sig-name descname"><span class="pre">open</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'readonly'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#fitsgroups.HDUList" title="fitsgroups.hdulist.HDUList"><span class="pre">HDUList</span></a></span></span><a class="headerlink" href="#fitsgroups.open" title="Link to this definition">#</a></dt>
+<dd><p>Open a FITS file and restore the hierarchy defined by its grouping tables.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>name</strong><span class="classifier">str, path-like or file-like</span></dt><dd><p>The file to open, anything accepted by <a class="reference external" href="https://docs.astropy.org/en/stable/io/fits/api/files.html#astropy.io.fits.open" title="(in Astropy v8.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">astropy.io.fits.open</span></code></a>.</p>
+</dd>
+<dt><strong>mode</strong><span class="classifier">str</span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">&quot;readonly&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;denywrite&quot;</span></code>. In-place updates are not
+supported, use <a class="reference internal" href="#fitsgroups.HDUList.writeto" title="fitsgroups.HDUList.writeto"><code class="xref py py-obj docutils literal notranslate"><span class="pre">HDUList.writeto</span></code></a> to write a new file instead.</p>
+</dd>
+<dt><strong>**kwargs</strong></dt><dd><p>Passed to <a class="reference external" href="https://docs.astropy.org/en/stable/io/fits/api/files.html#astropy.io.fits.open" title="(in Astropy v8.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">astropy.io.fits.open</span></code></a>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>HDUList</dt><dd><p>List containing the top level of the hierarchy: the primary HDU,
+groups that are not members of another group, and HDUs that are not
+members of any group, in file order.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="hdu-lists-and-groups">
+<h2>HDU lists and groups<a class="headerlink" href="#hdu-lists-and-groups" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="fitsgroups.HDUList">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fitsgroups.</span></span><span class="sig-name descname"><span class="pre">HDUList</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hdus</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">_check</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fitsgroups.HDUList" title="Link to this definition">#</a></dt>
+<dd><p>An <a class="reference external" href="https://docs.astropy.org/en/stable/io/fits/api/hdulists.html#astropy.io.fits.HDUList" title="(in Astropy v8.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">astropy.io.fits.HDUList</span></code></a> whose elements may be <a class="reference internal" href="#fitsgroups.HDUGroup" title="fitsgroups.HDUGroup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">HDUGroup</span></code></a> objects.</p>
+<p>The list only contains the top level of the hierarchy: normal HDUs that
+are not part of any group, and groups that are not part of another group.
+Members of groups are accessed through the groups themselves:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">hdulist</span><span class="p">[</span><span class="s2">"OBSERVATION"</span><span class="p">][</span><span class="s2">"EVENTS"</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>When written, the hierarchy is flattened into a standard FITS file, in
+which each group is followed by its members, and the grouping tables are
+generated automatically. The file can therefore be read by any FITS
+reader, and <a class="reference internal" href="#fitsgroups.open" title="fitsgroups.open"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fitsgroups.open</span></code></a> restores the hierarchy.</p>
+<p>Note that writing the list updates the <code class="docutils literal notranslate"><span class="pre">GRPIDn</span></code> keywords in the headers
+of the member HDUs, which link each member to the groups it belongs to.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUList.append">
+<span class="sig-name descname"><span class="pre">append</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hdu</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fitsgroups.HDUList.append" title="Link to this definition">#</a></dt>
+<dd><p>Append an HDU or group to the top level of the hierarchy.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>DuplicateHDUError</dt><dd><p>If another HDU of the hierarchy has the same EXTNAME and EXTVER.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUList.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fitsgroups.HDUList.close" title="Link to this definition">#</a></dt>
+<dd><p>Close the underlying file and any opened external member files.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUList.flatten">
+<span class="sig-name descname"><span class="pre">flatten</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.astropy.org/en/stable/io/fits/api/hdulists.html#astropy.io.fits.HDUList" title="(in Astropy v8.0)"><span class="pre">HDUList</span></a></span></span><a class="headerlink" href="#fitsgroups.HDUList.flatten" title="Link to this definition">#</a></dt>
+<dd><p>Return a plain <a class="reference external" href="https://docs.astropy.org/en/stable/io/fits/api/hdulists.html#astropy.io.fits.HDUList" title="(in Astropy v8.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">astropy.io.fits.HDUList</span></code></a> with all HDUs.</p>
+<p>Groups are replaced by their grouping tables, each followed by its
+members (recursively). HDUs that are part of more than one group are
+only included once. Grouping tables are assigned consecutive EXTVER
+values (group IDs), starting at 1, and the <code class="docutils literal notranslate"><span class="pre">GRPIDn</span></code> keywords of all
+member HDUs are updated in place.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUList.info">
+<span class="sig-name descname"><span class="pre">info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">output</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">recursive</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fitsgroups.HDUList.info" title="Link to this definition">#</a></dt>
+<dd><p>Summarize the HDUs in this list, like <a class="reference external" href="https://docs.astropy.org/en/stable/io/fits/api/hdulists.html#astropy.io.fits.HDUList.info" title="(in Astropy v8.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">astropy.io.fits.HDUList.info</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>output</strong><span class="classifier">file-like or bool, optional</span></dt><dd><p>A file-like object to write the output to. If <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#False" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">False</span></code></a>, the
+summary is returned as a list of tuples instead. Writes to
+<code class="docutils literal notranslate"><span class="pre">sys.stdout</span></code> by default.</p>
+</dd>
+<dt><strong>recursive</strong><span class="classifier">bool</span></dt><dd><p>If True (the default), also list the members of all groups,
+indented below their group. If False, only list the top level,
+with the same output as <a class="reference external" href="https://docs.astropy.org/en/stable/io/fits/api/hdulists.html#astropy.io.fits.HDUList.info" title="(in Astropy v8.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">astropy.io.fits.HDUList.info</span></code></a>. Members are numbered by their path in the
+hierarchy, e.g. <code class="docutils literal notranslate"><span class="pre">1.2.0</span></code> is the first member of the third member
+of the HDU with index 1. External members are listed with their
+location, without opening their files.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt>list of tuple or None</dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">output</span></code> is False, one tuple per row: the index (an <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">int</span></code></a>,
+or a <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">str</span></code></a> path if <code class="docutils literal notranslate"><span class="pre">recursive</span></code>), followed by the HDU summary
+(name, version, type, cards, dimensions, format, extra).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUList.insert">
+<span class="sig-name descname"><span class="pre">insert</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hdu</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fitsgroups.HDUList.insert" title="Link to this definition">#</a></dt>
+<dd><p>Insert an HDU or group before <code class="docutils literal notranslate"><span class="pre">index</span></code>, see <a class="reference internal" href="#fitsgroups.HDUList.append" title="fitsgroups.HDUList.append"><code class="xref py py-obj docutils literal notranslate"><span class="pre">append</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUList.pop">
+<span class="sig-name descname"><span class="pre">pop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fitsgroups.HDUList.pop" title="Link to this definition">#</a></dt>
+<dd><p>Remove and return the HDU identified by <code class="docutils literal notranslate"><span class="pre">index</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUList.tree">
+<span class="sig-name descname"><span class="pre">tree</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#fitsgroups.HDUList.tree" title="Link to this definition">#</a></dt>
+<dd><p>Return a string representation of the hierarchy.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUList.walk">
+<span class="sig-name descname"><span class="pre">walk</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">include_external</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fitsgroups.HDUList.walk" title="Link to this definition">#</a></dt>
+<dd><p>Iterate over all HDUs of the hierarchy, depth-first.</p>
+<p>Each HDU is only visited once, even if it is part of several groups.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUList.writeto">
+<span class="sig-name descname"><span class="pre">writeto</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fileobj</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_verify</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'exception'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overwrite</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">checksum</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fitsgroups.HDUList.writeto" title="Link to this definition">#</a></dt>
+<dd><p>Write the flattened hierarchy to a FITS file.</p>
+<p>See <a class="reference external" href="https://docs.astropy.org/en/stable/io/fits/api/hdulists.html#astropy.io.fits.HDUList.writeto" title="(in Astropy v8.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">astropy.io.fits.HDUList.writeto</span></code></a> for the parameters, and
+<a class="reference internal" href="#fitsgroups.HDUList.flatten" title="fitsgroups.HDUList.flatten"><code class="xref py py-obj docutils literal notranslate"><span class="pre">flatten</span></code></a> for how the hierarchy is stored.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fitsgroups.HDUGroup">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fitsgroups.</span></span><span class="sig-name descname"><span class="pre">HDUGroup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">members</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">header</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fitsgroups.HDUGroup" title="Link to this definition">#</a></dt>
+<dd><p>A group of HDUs, stored in a FITS file as a grouping table.</p>
+<p>An <a class="reference internal" href="#fitsgroups.HDUGroup" title="fitsgroups.HDUGroup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">HDUGroup</span></code></a> behaves like a list of HDUs that can also be indexed by name
+(case-insensitive, like <a class="reference external" href="https://docs.astropy.org/en/stable/io/fits/api/hdulists.html#astropy.io.fits.HDUList" title="(in Astropy v8.0)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">astropy.io.fits.HDUList</span></code></a>), or by a
+<code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">ver)</span></code> tuple. Members may be any HDU, including other groups,
+or <a class="reference internal" href="#fitsgroups.ExternalMember" title="fitsgroups.ExternalMember"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExternalMember</span></code></a> references to HDUs in other files.</p>
+<p>In the file, the group is a binary table with <code class="docutils literal notranslate"><span class="pre">EXTNAME='GROUPING'</span></code>, the
+group name is stored in the <code class="docutils literal notranslate"><span class="pre">GRPNAME</span></code> keyword, and each member is a row
+of the table. The table is generated automatically when the containing
+<a class="reference internal" href="#fitsgroups.HDUList" title="fitsgroups.HDUList"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fitsgroups.HDUList</span></code></a> is written, so it never has to be edited by hand.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>name</strong><span class="classifier">str, optional</span></dt><dd><p>Name of the group, stored in the <code class="docutils literal notranslate"><span class="pre">GRPNAME</span></code> header keyword.</p>
+</dd>
+<dt><strong>members</strong><span class="classifier">iterable, optional</span></dt><dd><p>Initial members of the group.</p>
+</dd>
+<dt><strong>header</strong><span class="classifier">astropy.io.fits.Header, optional</span></dt><dd><p>Additional header keywords for the grouping table. Keywords that
+define the table structure or are managed by this class are ignored.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUGroup.append">
+<span class="sig-name descname"><span class="pre">append</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hdu</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fitsgroups.HDUGroup.append" title="Link to this definition">#</a></dt>
+<dd><p>Add a member at the end of the group.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>DuplicateHDUError</dt><dd><p>If an HDU with the same EXTNAME and EXTVER is already part of the
+hierarchy (and thus of the file) this group belongs to.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUGroup.append_external">
+<span class="sig-name descname"><span class="pre">append_external</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">location</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">extname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extver</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xtension</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'URL'</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#fitsgroups.ExternalMember" title="fitsgroups.group.ExternalMember"><span class="pre">ExternalMember</span></a></span></span><a class="headerlink" href="#fitsgroups.HDUGroup.append_external" title="Link to this definition">#</a></dt>
+<dd><p>Add a reference to an HDU stored in another FITS file.</p>
+<p>Nothing is written to the external file. See <a class="reference internal" href="#fitsgroups.ExternalMember" title="fitsgroups.ExternalMember"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExternalMember</span></code></a> for the
+meaning of the parameters.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>ExternalMember</dt><dd><p>The newly created member reference.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUGroup.close_external">
+<span class="sig-name descname"><span class="pre">close_external</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fitsgroups.HDUGroup.close_external" title="Link to this definition">#</a></dt>
+<dd><p>Close all files opened for external members (recursively).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUGroup.copy">
+<span class="sig-name descname"><span class="pre">copy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fitsgroups.HDUGroup.copy" title="Link to this definition">#</a></dt>
+<dd><p>Return a new group with a copy of the header and the same members.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUGroup.extend">
+<span class="sig-name descname"><span class="pre">extend</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">hdus</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fitsgroups.HDUGroup.extend" title="Link to this definition">#</a></dt>
+<dd><p>Append all HDUs in <code class="docutils literal notranslate"><span class="pre">hdus</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUGroup.get_member">
+<span class="sig-name descname"><span class="pre">get_member</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fitsgroups.HDUGroup.get_member" title="Link to this definition">#</a></dt>
+<dd><p>Return a member without opening external files.</p>
+<p>Unlike indexing, <a class="reference internal" href="#fitsgroups.ExternalMember" title="fitsgroups.ExternalMember"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExternalMember</span></code></a> references are returned as is.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUGroup.index_of">
+<span class="sig-name descname"><span class="pre">index_of</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="headerlink" href="#fitsgroups.HDUGroup.index_of" title="Link to this definition">#</a></dt>
+<dd><p>Return the index of the member identified by <code class="docutils literal notranslate"><span class="pre">key</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>key</strong><span class="classifier">int, str, tuple or HDU</span></dt><dd><p>Index, name (case-insensitive), <code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">ver)</span></code> tuple, or the
+member object itself.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUGroup.insert">
+<span class="sig-name descname"><span class="pre">insert</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">hdu</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fitsgroups.HDUGroup.insert" title="Link to this definition">#</a></dt>
+<dd><p>Insert a member before <code class="docutils literal notranslate"><span class="pre">index</span></code>, see <a class="reference internal" href="#fitsgroups.HDUGroup.append" title="fitsgroups.HDUGroup.append"><code class="xref py py-obj docutils literal notranslate"><span class="pre">append</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUGroup.items">
+<span class="sig-name descname"><span class="pre">items</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#fitsgroups.HDUGroup.items" title="Link to this definition">#</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">hdu)</span></code> pairs of the members (opens external files).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUGroup.keys">
+<span class="sig-name descname"><span class="pre">keys</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#fitsgroups.HDUGroup.keys" title="Link to this definition">#</a></dt>
+<dd><p>Names of the members, in order.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fitsgroups.HDUGroup.members">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">members</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a></span><a class="headerlink" href="#fitsgroups.HDUGroup.members" title="Link to this definition">#</a></dt>
+<dd><p>Copy of the list of members (HDUs or <a class="reference internal" href="#fitsgroups.ExternalMember" title="fitsgroups.ExternalMember"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ExternalMember</span></code></a> objects).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fitsgroups.HDUGroup.name">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#fitsgroups.HDUGroup.name" title="Link to this definition">#</a></dt>
+<dd><p>Name of the group (the <code class="docutils literal notranslate"><span class="pre">GRPNAME</span></code> header keyword).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUGroup.pop">
+<span class="sig-name descname"><span class="pre">pop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-1</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fitsgroups.HDUGroup.pop" title="Link to this definition">#</a></dt>
+<dd><p>Remove and return a member (without resolving external ones).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUGroup.remove">
+<span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">key</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fitsgroups.HDUGroup.remove" title="Link to this definition">#</a></dt>
+<dd><p>Remove a member, given by index, name or object.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUGroup.to_table_hdu">
+<span class="sig-name descname"><span class="pre">to_table_hdu</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.astropy.org/en/stable/io/fits/api/tables.html#astropy.io.fits.BinTableHDU" title="(in Astropy v8.0)"><span class="pre">BinTableHDU</span></a></span></span><a class="headerlink" href="#fitsgroups.HDUGroup.to_table_hdu" title="Link to this definition">#</a></dt>
+<dd><p>Build the grouping table describing the current members.</p>
+<p>If the group is part of a <a class="reference internal" href="#fitsgroups.HDUList" title="fitsgroups.HDUList"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fitsgroups.HDUList</span></code></a>, the table is exactly
+what <a class="reference internal" href="#fitsgroups.HDUList.writeto" title="fitsgroups.HDUList.writeto"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fitsgroups.HDUList.writeto</span></code></a> would write for the current state
+of the hierarchy, including member positions and group IDs.</p>
+<p>Otherwise (or if the group is part of several HDULists), positions
+are unknown and MEMBER_POSITION is null (-1), except for external
+members with a known position.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt>astropy.io.fits.BinTableHDU</dt><dd><p>A plain binary table HDU following the grouping convention.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUGroup.tree">
+<span class="sig-name descname"><span class="pre">tree</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">indent</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></span><a class="headerlink" href="#fitsgroups.HDUGroup.tree" title="Link to this definition">#</a></dt>
+<dd><p>Return a string representation of the group hierarchy.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.HDUGroup.walk">
+<span class="sig-name descname"><span class="pre">walk</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">include_external</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator" title="(in Python v3.15)"><span class="pre">Iterator</span></a></span></span><a class="headerlink" href="#fitsgroups.HDUGroup.walk" title="Link to this definition">#</a></dt>
+<dd><p>Iterate depth-first over all (nested) members of this group.</p>
+<p>Each member is only visited once, even if it is part of several
+sub-groups. External members are skipped unless <code class="docutils literal notranslate"><span class="pre">include_external</span></code>
+is True, in which case their files are opened.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="external-members">
+<h2>External members<a class="headerlink" href="#external-members" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="fitsgroups.ExternalMember">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fitsgroups.</span></span><span class="sig-name descname"><span class="pre">ExternalMember</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">location</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">extname</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">extver</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xtension</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uri_type</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'URL'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#fitsgroups.ExternalMember" title="Link to this definition">#</a></dt>
+<dd><p>Reference to a group member stored in a different FITS file.</p>
+<p>The referenced HDU is identified by its file <code class="docutils literal notranslate"><span class="pre">location</span></code> (a URI or a
+file path, relative paths are interpreted relative to the directory of
+the file containing the grouping table) and either its position in that
+file, or its <code class="docutils literal notranslate"><span class="pre">xtension</span></code>, <code class="docutils literal notranslate"><span class="pre">extname</span></code> and <code class="docutils literal notranslate"><span class="pre">extver</span></code> keyword values.</p>
+<p>The file is only opened when the member is accessed through <a class="reference internal" href="#fitsgroups.ExternalMember.resolve" title="fitsgroups.ExternalMember.resolve"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resolve</span></code></a>
+(or by indexing the <a class="reference internal" href="#fitsgroups.HDUGroup" title="fitsgroups.HDUGroup"><code class="xref py py-obj docutils literal notranslate"><span class="pre">HDUGroup</span></code></a> it belongs to).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>location</strong><span class="classifier">str</span></dt><dd><p>URI (e.g. <code class="docutils literal notranslate"><span class="pre">https://...</span></code> or <code class="docutils literal notranslate"><span class="pre">file:///...</span></code>) or path of the FITS file
+containing the member.</p>
+</dd>
+<dt><strong>extname</strong><span class="classifier">str, optional</span></dt><dd><p>EXTNAME of the member HDU (for grouping tables: their GRPNAME is used
+for lookups, but the reference in the file uses EXTNAME=’GROUPING’).</p>
+</dd>
+<dt><strong>extver</strong><span class="classifier">int</span></dt><dd><p>EXTVER of the member HDU.</p>
+</dd>
+<dt><strong>xtension</strong><span class="classifier">str, optional</span></dt><dd><p>XTENSION of the member HDU, <code class="docutils literal notranslate"><span class="pre">&quot;PRIMARY&quot;</span></code> for a primary HDU.</p>
+</dd>
+<dt><strong>position</strong><span class="classifier">int, optional</span></dt><dd><p>Position of the member HDU in its file, the primary HDU being 0.</p>
+</dd>
+<dt><strong>uri_type</strong><span class="classifier">str</span></dt><dd><p>Type of the URI in <code class="docutils literal notranslate"><span class="pre">location</span></code>, normally <code class="docutils literal notranslate"><span class="pre">&quot;URL&quot;</span></code>.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.ExternalMember.close">
+<span class="sig-name descname"><span class="pre">close</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fitsgroups.ExternalMember.close" title="Link to this definition">#</a></dt>
+<dd><p>Close the external file, if it was opened.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fitsgroups.ExternalMember.is_loaded">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_loaded</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#fitsgroups.ExternalMember.is_loaded" title="Link to this definition">#</a></dt>
+<dd><p>Whether the external file has already been opened.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fitsgroups.ExternalMember.name">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#fitsgroups.ExternalMember.name" title="Link to this definition">#</a></dt>
+<dd><p>Name used to look up this member in its group.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fitsgroups.ExternalMember.path">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">path</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#fitsgroups.ExternalMember.path" title="Link to this definition">#</a></dt>
+<dd><p>Local path or URL that is passed to the FITS reader.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="fitsgroups.ExternalMember.resolve">
+<span class="sig-name descname"><span class="pre">resolve</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#fitsgroups.ExternalMember.resolve" title="Link to this definition">#</a></dt>
+<dd><p>Open the external file (if needed) and return the member HDU.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="fitsgroups.ExternalMember.ver">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ver</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#fitsgroups.ExternalMember.ver" title="Link to this definition">#</a></dt>
+<dd><p>EXTVER of the referenced HDU.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="exceptions-and-warnings">
+<h2>Exceptions and warnings<a class="headerlink" href="#exceptions-and-warnings" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="fitsgroups.DuplicateHDUError">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fitsgroups.</span></span><span class="sig-name descname"><span class="pre">DuplicateHDUError</span></span><a class="headerlink" href="#fitsgroups.DuplicateHDUError" title="Link to this definition">#</a></dt>
+<dd><p>Two different HDUs of the same file have the same EXTNAME and EXTVER.</p>
+<p>The grouping convention identifies members by reference, so the
+combination of EXTNAME and EXTVER must be unique within a file.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="fitsgroups.GroupingWarning">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">fitsgroups.</span></span><span class="sig-name descname"><span class="pre">GroupingWarning</span></span><a class="headerlink" href="#fitsgroups.GroupingWarning" title="Link to this definition">#</a></dt>
+<dd><p>Issued when a grouping table cannot be fully interpreted.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="usage.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">User Guide</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="changelog.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Change Log</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav class="bd-toc-nav page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-files">Reading files</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.open"><code class="docutils literal notranslate"><span class="pre">open()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#hdu-lists-and-groups">HDU lists and groups</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUList"><code class="docutils literal notranslate"><span class="pre">HDUList</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUList.append"><code class="docutils literal notranslate"><span class="pre">HDUList.append()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUList.close"><code class="docutils literal notranslate"><span class="pre">HDUList.close()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUList.flatten"><code class="docutils literal notranslate"><span class="pre">HDUList.flatten()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUList.info"><code class="docutils literal notranslate"><span class="pre">HDUList.info()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUList.insert"><code class="docutils literal notranslate"><span class="pre">HDUList.insert()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUList.pop"><code class="docutils literal notranslate"><span class="pre">HDUList.pop()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUList.tree"><code class="docutils literal notranslate"><span class="pre">HDUList.tree()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUList.walk"><code class="docutils literal notranslate"><span class="pre">HDUList.walk()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUList.writeto"><code class="docutils literal notranslate"><span class="pre">HDUList.writeto()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUGroup"><code class="docutils literal notranslate"><span class="pre">HDUGroup</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUGroup.append"><code class="docutils literal notranslate"><span class="pre">HDUGroup.append()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUGroup.append_external"><code class="docutils literal notranslate"><span class="pre">HDUGroup.append_external()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUGroup.close_external"><code class="docutils literal notranslate"><span class="pre">HDUGroup.close_external()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUGroup.copy"><code class="docutils literal notranslate"><span class="pre">HDUGroup.copy()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUGroup.extend"><code class="docutils literal notranslate"><span class="pre">HDUGroup.extend()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUGroup.get_member"><code class="docutils literal notranslate"><span class="pre">HDUGroup.get_member()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUGroup.index_of"><code class="docutils literal notranslate"><span class="pre">HDUGroup.index_of()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUGroup.insert"><code class="docutils literal notranslate"><span class="pre">HDUGroup.insert()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUGroup.items"><code class="docutils literal notranslate"><span class="pre">HDUGroup.items()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUGroup.keys"><code class="docutils literal notranslate"><span class="pre">HDUGroup.keys()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUGroup.members"><code class="docutils literal notranslate"><span class="pre">HDUGroup.members</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUGroup.name"><code class="docutils literal notranslate"><span class="pre">HDUGroup.name</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUGroup.pop"><code class="docutils literal notranslate"><span class="pre">HDUGroup.pop()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUGroup.remove"><code class="docutils literal notranslate"><span class="pre">HDUGroup.remove()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUGroup.to_table_hdu"><code class="docutils literal notranslate"><span class="pre">HDUGroup.to_table_hdu()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUGroup.tree"><code class="docutils literal notranslate"><span class="pre">HDUGroup.tree()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.HDUGroup.walk"><code class="docutils literal notranslate"><span class="pre">HDUGroup.walk()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#external-members">External members</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.ExternalMember"><code class="docutils literal notranslate"><span class="pre">ExternalMember</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.ExternalMember.close"><code class="docutils literal notranslate"><span class="pre">ExternalMember.close()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.ExternalMember.is_loaded"><code class="docutils literal notranslate"><span class="pre">ExternalMember.is_loaded</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.ExternalMember.name"><code class="docutils literal notranslate"><span class="pre">ExternalMember.name</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.ExternalMember.path"><code class="docutils literal notranslate"><span class="pre">ExternalMember.path</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.ExternalMember.resolve"><code class="docutils literal notranslate"><span class="pre">ExternalMember.resolve()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.ExternalMember.ver"><code class="docutils literal notranslate"><span class="pre">ExternalMember.ver</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#exceptions-and-warnings">Exceptions and warnings</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.DuplicateHDUError"><code class="docutils literal notranslate"><span class="pre">DuplicateHDUError</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fitsgroups.GroupingWarning"><code class="docutils literal notranslate"><span class="pre">GroupingWarning</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+  <div role="note" aria-label="source link">
+    <h3>This Page</h3>
+    <ul class="this-page-menu">
+      <li><a href="_sources/reference.rst.txt"
+            rel="nofollow">Show Source</a></li>
+    </ul>
+   </div></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright Karl Kosack 2026.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.2.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.16.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
