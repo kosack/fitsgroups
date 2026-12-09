@@ -1,0 +1,2 @@
+prune src/fitsgroups/_dev_version
+prune .github
