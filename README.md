@@ -31,7 +31,21 @@ hdulist.writeto("observation.fits")
 with fitsgroups.open("observation.fits") as f:
     events = f["Observation"]["Events"]
     aeff = f["Observation"]["IRFs"]["AEFF"]
-    print(f.tree())
+    f.info(recursive=True)
+```
+
+`info(recursive=True)` lists the members of every group, indented and numbered
+by their path in the hierarchy:
+
+```
+Filename: observation.fits
+No.    Name         Ver Type         Cards   Dimensions   Format
+0      PRIMARY        1 PrimaryHDU       4   ()
+1      Observation    1 HDUGroup        11   3 members
+1.0      EVENTS       1 BinTableHDU     10   0R x 0C   []
+1.1      IRFs         2 HDUGroup        12   1 members
+1.1.0      AEFF       1 ImageHDU         7   ()
+1.2      CALIB        1 External             calib.fits
 ```
 
 Groups behave like lists of HDUs that can also be indexed by name

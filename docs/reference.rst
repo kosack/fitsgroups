@@ -8,7 +8,7 @@ API Reference
 .. autofunction:: open
 
 .. autoclass:: HDUList
-   :members: flatten, writeto, walk, tree, close
+   :members: info, flatten, writeto, walk, tree, close
 
 .. autoclass:: HDUGroup
    :members:
