@@ -175,7 +175,13 @@ fitsgroups = { path = ".", editable = true }
 [tool.pixi.environments]
 default = { solve-group = "default" }
 all = { features = ['all'], solve-group = "default" }
-test = { features = ['test'], solve-group = "default" }
+
+[tool.pixi.environments.test]
+features = ['test']
+solve-group = "default"
+
+[tool.pixi.environments.test.tasks]
+test = "pytest"
 
 [tool.pixi.environments.doc]
 features = ['doc']
