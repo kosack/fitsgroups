@@ -13,6 +13,7 @@ authors = [
 
 requires-python = ">=3.10"
 dependencies = [
+    "astropy>=6.0",
     "numpy",
 ]
 
@@ -22,10 +23,6 @@ dynamic = ["version"]
 [project.urls]
 repository = "https://gitlab.cta-observatory.org/kosack/fitsgroups"
 documentation = "http://kosack.gitlab-pages.cta-observatory.org/fitsgroups"
-
-# Command-line scripts mapping the name of the tool to the import and function to execute
-[project.scripts]
-fibonacci = "fitsgroups.cli.fib:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -167,3 +164,28 @@ ignore = [
 # we need to ignore them here
 [tool.codespell]
 skip = "*.fits,*.fits.fz"
+
+[tool.pixi.workspace]
+channels = ['conda-forge']
+platforms = ['osx-64']
+
+[tool.pixi.pypi-dependencies]
+fitsgroups = { path = ".", editable = true }
+
+[tool.pixi.environments]
+default = { solve-group = "default" }
+all = { features = ['all'], solve-group = "default" }
+doc = { features = ['doc'], solve-group = "default" }
+test = { features = ['test'], solve-group = "default" }
+
+[tool.pixi.environments.dev]
+features = ['dev']
+solve-group = "default"
+
+[tool.pixi.environments.dev.dependencies]
+pixi-kernel = ">=0.7.1,<0.8"
+
+[tool.pixi.tasks]
+
+[tool.pixi.dependencies]
+astropy = ">=8.0.3,<9"

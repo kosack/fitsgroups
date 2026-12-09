@@ -1,44 +1,19 @@
-"""Example module of the python package fitsgroups."""
+"""Hierarchical Grouping Convention support for astropy.io.fits.
+
+Implements the FITS Hierarchical Grouping Convention
+(https://fits.gsfc.nasa.gov/registry/grouping.html), which uses grouping
+tables to organize the HDUs of one or more FITS files into a hierarchy.
+"""
+
+from .group import ExternalMember, GroupingWarning, HDUGroup
+from .hdulist import HDUList, open  # noqa: A004
 from .version import __version__
 
 __all__ = [
+    "ExternalMember",
+    "GroupingWarning",
+    "HDUGroup",
+    "HDUList",
     "__version__",
-    "fibonacci",
+    "open",
 ]
-
-
-def fibonacci(n):
-    """
-    Calculate the nth fibonacci number.
-
-    Parameters
-    ----------
-    n : `int`
-       Which number to calculate, n >= 0.
-
-    Returns
-    -------
-    fib_n : `int`
-        The nth fibonacci number
-
-    Examples
-    --------
-    >>> fibonacci(0)
-    0
-    >>> fibonacci(1)
-    1
-    >>> fibonacci(2)
-    1
-    >>> fibonacci(3)
-    2
-    """
-    if n < 0:
-        raise ValueError(f"n must be >= 0, got {n}")
-
-    if n == 0:
-        return 0
-
-    if n == 1:
-        return 1
-
-    return fibonacci(n - 1) + fibonacci(n - 2)

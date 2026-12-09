@@ -2,6 +2,56 @@
 
 Hierarchical Grouping Table API for astropy.io.fits
 
+`fitsgroups` implements the FITS
+[Hierarchical Grouping Convention](https://fits.gsfc.nasa.gov/registry/grouping.html)
+on top of `astropy.io.fits`. HDUs can be organized into (nested) groups. In the
+file, each group is stored as a grouping table (`EXTNAME = 'GROUPING'`), so the
+files stay readable by any FITS reader.
+
+## Usage
+
+```python
+from astropy.io import fits
+import fitsgroups
+from fitsgroups import HDUGroup, HDUList
+
+hdulist = HDUList([fits.PrimaryHDU(), HDUGroup(name="Observation")])
+hdulist["Observation"].append(fits.BinTableHDU(name="EVENTS"))
+
+irfs = HDUGroup(name="IRFs", members=[fits.ImageHDU(name="AEFF")])
+hdulist["Observation"].append(irfs)
+
+# members in other files can be referenced, too
+hdulist["Observation"].append_external("calib.fits", extname="CALIB")
+
+hdulist.writeto("observation.fits")
+
+# astropy.io.fits.open sees the flat list of all HDUs, while
+# fitsgroups.open restores the hierarchy
+with fitsgroups.open("observation.fits") as f:
+    events = f["Observation"]["Events"]
+    aeff = f["Observation"]["IRFs"]["AEFF"]
+    print(f.tree())
+```
+
+Groups behave like lists of HDUs that can also be indexed by name
+(case-insensitive) or `(name, ver)`. The top-level `HDUList` only contains the
+HDUs and groups that are not members of another group.
+
+How the file is written:
+
+* Each group's grouping table is followed by its members, depth-first. An HDU
+  that belongs to several groups is written only once.
+* Members are identified both by position and by their XTENSION, EXTNAME and
+  EXTVER values. Grouping tables get consecutive EXTVER values (group IDs).
+* Writing adds `GRPIDn` keywords to the member headers, as the convention
+  recommends. This modifies the member HDUs in place.
+
+Limitations: files can only be opened read-only, so use `writeto` to write a
+new file. Relative paths of external members are interpreted relative to the
+file containing the grouping table, and they are not rewritten when you save
+to a different directory.
+
 ## Project Structure / Packaging
 
 This project uses `setuptools` for packaging and defines all necessary options

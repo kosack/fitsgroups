@@ -46,9 +46,14 @@ exclude_patterns = ["changes"]
 default_role = "py:obj"
 
 
+# members are documented by autodoc, avoid numpydoc autosummary tables
+numpydoc_show_class_members = False
+
 # intersphinx allows referencing other packages sphinx docs
 intersphinx_mapping = {
     "python": ("https://docs.python.org/3/", None),
+    "numpy": ("https://numpy.org/doc/stable/", None),
+    "astropy": ("https://docs.astropy.org/en/stable/", None),
 }
 
 # -- Options for HTML output -------------------------------------------------
