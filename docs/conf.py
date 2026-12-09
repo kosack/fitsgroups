@@ -13,8 +13,8 @@ import os
 import fitsgroups
 
 project = "fitsgroups"
-copyright = "CTAO"
-author = "CTAO Computing Department"
+copyright = "Karl Kosack 2026"
+author = "Karl Kosack"
 version = fitsgroups.__version__
 # The full version, including alpha/beta/rc tags.
 release = version
@@ -58,7 +58,7 @@ intersphinx_mapping = {
 
 # -- Options for HTML output -------------------------------------------------
 
-html_theme = "ctao"
+html_theme = "pydata_sphinx_theme"
 html_theme_options = dict(
     navigation_with_keys=False,
     # setup for displaying multiple versions, also see setup in .gitlab-ci.yml
