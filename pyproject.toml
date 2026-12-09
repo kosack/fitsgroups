@@ -175,8 +175,14 @@ fitsgroups = { path = ".", editable = true }
 [tool.pixi.environments]
 default = { solve-group = "default" }
 all = { features = ['all'], solve-group = "default" }
-doc = { features = ['doc'], solve-group = "default" }
 test = { features = ['test'], solve-group = "default" }
+
+[tool.pixi.environments.doc]
+features = ['doc']
+solve-group = "default"
+
+[tool.pixi.environments.doc.tasks]
+doc = "cd docs && make html"
 
 [tool.pixi.environments.dev]
 features = ['dev']

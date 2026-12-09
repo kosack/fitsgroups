@@ -31,11 +31,11 @@ hdulist.writeto("observation.fits")
 with fitsgroups.open("observation.fits") as f:
     events = f["Observation"]["Events"]
     aeff = f["Observation"]["IRFs"]["AEFF"]
-    f.info(recursive=True)
+    f.info()
 ```
 
-`info(recursive=True)` lists the members of every group, indented and numbered
-by their path in the hierarchy:
+`info()` lists the members of every group, indented and numbered by their path
+in the hierarchy (use `info(recursive=False)` for the top level only):
 
 ```
 Filename: observation.fits
@@ -74,4 +74,3 @@ Limitations: files can only be opened read-only, so use `writeto` to write a
 new file. Relative paths of external members are interpreted relative to the
 file containing the grouping table, and they are not rewritten when you save
 to a different directory.
-

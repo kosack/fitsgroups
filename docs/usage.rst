@@ -211,15 +211,14 @@ hierarchy and write it to a new file with `HDUList.writeto`.
 Inspecting the hierarchy
 ------------------------
 
-`HDUList.info` summarizes the HDUs like its astropy counterpart. With
-``recursive=True``, the members of all groups are listed as well, indented
-and numbered by their path in the hierarchy (``1.1.0`` is the first member
-of the second member of HDU 1):
+`HDUList.info` summarizes the HDUs like its astropy counterpart, but also
+lists the members of all groups, indented and numbered by their path in the
+hierarchy (``1.1.0`` is the first member of the second member of HDU 1):
 
 .. code-block:: python
 
     with fitsgroups.open("observation.fits") as f:
-        f.info(recursive=True)
+        f.info()
 
 .. code-block:: text
 
@@ -231,6 +230,9 @@ of the second member of HDU 1):
     1.1      IRFs         2 HDUGroup        12   2 members
     1.1.0      AEFF       1 ImageHDU         9   (2, 3)   float64
     1.1.1      EDISP      1 ImageHDU         9   (4, 3)   float64
+
+Use ``info(recursive=False)`` to list only the top level, with the same
+output as `astropy.io.fits.HDUList.info`.
 
 `HDUList.walk` and `HDUGroup.walk` iterate over all HDUs of the hierarchy,
 depth-first, visiting shared members only once.
