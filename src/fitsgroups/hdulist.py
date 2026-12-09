@@ -133,7 +133,7 @@ class HDUList(fits.HDUList):
                         seen.add(id(member))
                         yield member
 
-    def info(self, output=None, recursive: bool = False):
+    def info(self, output=None, recursive: bool = True):
         """Summarize the HDUs in this list, like `astropy.io.fits.HDUList.info`.
 
         Parameters
