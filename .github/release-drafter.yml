@@ -1,4 +1,6 @@
-fitsgroups: |
+name-template: 'v$RESOLVED_VERSION'
+tag-template: 'v$RESOLVED_VERSION'
+template: |
   ## What's Changed since $PREVIOUS_TAG
 
   $CHANGES

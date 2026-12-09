@@ -12,8 +12,6 @@ on:
 
 
 env:
-  NUMBA_NUM_THREADS: 1
-  MPLBACKEND: Agg
   PYTEST_ADDOPTS: --color=yes
 
 
@@ -21,48 +19,59 @@ jobs:
   static-code-checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v4
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.10"
-      - uses: pre-commit/action@v3.0.0
+          python-version: "3.13"
+      - uses: pre-commit/action@v3.0.1
         with:
           extra_args: --all-files
 
   tests:
     strategy:
+      # run all combinations, even if one of them fails
+      fail-fast: false
       matrix:
         include:
-          # linux builds
-          - python-version: "3.8"
-            os: ubuntu-latest
-
-          - python-version: "3.9"
-            os: ubuntu-latest
-
+          # linux builds, oldest supported to newest python version
           - python-version: "3.10"
             os: ubuntu-latest
 
           - python-version: "3.11"
             os: ubuntu-latest
+
+          - python-version: "3.12"
+            os: ubuntu-latest
+
+          - python-version: "3.13"
+            os: ubuntu-latest
             extra-args: ['codecov']
+
+          - python-version: "3.14"
+            os: ubuntu-latest
+
+          - python-version: "3.15"
+            os: ubuntu-latest
 
           # macos builds
           - python-version: "3.10"
             os: macos-latest
 
-          - python-version: "3.11"
+          - python-version: "3.15"
             os: macos-latest
 
     runs-on: ${{ matrix.os }}
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
+        with:
+          # needed by setuptools_scm to determine the version
+          fetch-depth: 0
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
 
@@ -76,10 +85,15 @@ jobs:
           python -m build
 
       - name: Install the package
-        run: pip install .[test]
+        run: pip install ".[test]"
 
       - name: Install the package in editable mode
-        run: pip install --editable .[test]
+        run: pip install --editable ".[test]"
+
+      - name: Print versions
+        run: |
+          python --version
+          python -c 'import fitsgroups, astropy, numpy; print("fitsgroups", fitsgroups.__version__, "astropy", astropy.__version__, "numpy", numpy.__version__)'
 
       - name: Test with pytest
         run: |
@@ -88,35 +102,39 @@ jobs:
             --ignore-glob="*/_dev_version" \
             -v
 
-      - uses: codecov/codecov-action@v3
+      - uses: codecov/codecov-action@v7
         if: contains(matrix.extra-args, 'codecov')
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
 
   docs:
     runs-on: ubuntu-latest
+    # needed to push the built docs to the gh-pages branch
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
-          python-version: "3.8"
+          python-version: "3.13"
 
       - name: Install doc dependencies
         run: |
-          pip install -e .[doc]
-          git describe --tags
+          pip install -e ".[doc]"
           python -c 'import fitsgroups; print(fitsgroups.__version__)'
 
       - name: Build docs
-        run: make html SPHINXOPTS="-W --keep-going -n --color -j auto"
+        run: make -C docs html SPHINXOPTS="-W --keep-going -n --color -j auto"
 
       - name: Deploy to github pages
-        # only run on push to master
+        # only run on push to main
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
         uses: JamesIves/github-pages-deploy-action@v4
         with:
-          folder: build/html
+          folder: docs/build/html
           clean: true
-          single_commit: true
+          single-commit: true

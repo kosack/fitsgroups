@@ -9,15 +9,15 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
-
-      # make sure we have version info
-      - run: git fetch --tags
+      - uses: actions/checkout@v7
+        with:
+          # make sure we have version info
+          fetch-depth: 0
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
-          python-version: "3.8"
+          python-version: "3.13"
 
       - name: Install dependencies
         run: |
@@ -31,4 +31,4 @@ jobs:
           user: __token__
           password: ${{ secrets.pypi_token }}
           # remove next line for actual publishing to real pypi
-          repository_url: https://test.pypi.org/legacy/
+          repository-url: https://test.pypi.org/legacy/
