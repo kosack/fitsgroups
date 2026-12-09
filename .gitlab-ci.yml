@@ -29,7 +29,7 @@ stages:
 
 static:
   stage: static-checks
-  image: "harbor.cta-observatory.org/proxy_cache/python:3.10"
+  image: "harbor.cta-observatory.org/proxy_cache/python:3.13"
 
   before_script:
     - apt update && apt install -y --no-install-recommends git
@@ -60,7 +60,7 @@ tests:
 # no special reason, just to have no "gap" in the versions in the matrix above
 tests-with-cov:
   stage: test
-  image: "harbor.cta-observatory.org/proxy_cache/python:3.10"
+  image: "harbor.cta-observatory.org/proxy_cache/python:3.13"
 
   before_script:
     - python --version

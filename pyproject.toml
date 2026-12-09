@@ -11,7 +11,7 @@ authors = [
     {name = "Karl Kosack", email = "karl.kosack@cea.fr"},
 ]
 
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "astropy>=6.0",
     "numpy",
@@ -85,7 +85,7 @@ issue_format = "`!{issue} <https://gitlab.cta-observatory.org/kosack/fitsgroups/
 
 [tool.ruff]
 line-length = 88
-target-version = "py310"
+target-version = "py311"
 
 
 [tool.ruff.lint]
