@@ -184,7 +184,15 @@ pointing back to the groups they belong to. Note that this modifies the
 headers of your HDU objects in place.
 
 `HDUList.flatten` returns the flattened `astropy.io.fits.HDUList` without
-writing it, e.g. to inspect the generated grouping tables.
+writing it. To look at the grouping table of a single group, use
+`HDUGroup.to_table_hdu`, which returns the table as it would be written for
+the current state of the hierarchy, including the member positions:
+
+.. code-block:: python
+
+    from astropy.table import Table
+
+    Table(hdulist["Observation"].to_table_hdu().data)
 
 
 Reading files

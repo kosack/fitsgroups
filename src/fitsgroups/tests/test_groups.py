@@ -634,3 +634,56 @@ def test_nested_group_added_after_creation(tmp_path):
 
     with fitsgroups.open(path) as f:
         assert f["Observation"]["sub"]["EV2"].name == "EV2"
+
+
+def test_to_table_hdu_positions():
+    irf = HDUGroup("IRF", [image("AEFF"), image("PSF")])
+    obs = HDUGroup("OBS", [events(), irf])
+    hdulist = HDUList([fits.PrimaryHDU(), obs])
+
+    # inside an HDUList, the table is what would be written
+    table = obs.to_table_hdu()
+    assert table.header["EXTVER"] == 1
+    assert list(table.data["MEMBER_POSITION"]) == [2, 3]
+    assert list(table.data["MEMBER_VERSION"]) == [1, 2]  # IRF is group 2
+    assert list(irf.to_table_hdu().data["MEMBER_POSITION"]) == [4, 5]
+
+    # computing the table has no side effects
+    assert "EXTVER" not in irf.header
+    assert "GRPID1" not in irf[0].header
+
+    # layout changes are reflected
+    hdulist.insert(1, image("SKY"))
+    assert list(obs.to_table_hdu().data["MEMBER_POSITION"]) == [3, 4]
+
+    # without an HDUList, positions are unknown
+    standalone = HDUGroup("G", [image("A")])
+    assert list(standalone.to_table_hdu().data["MEMBER_POSITION"]) == [-1]
+
+
+def test_to_table_hdu_matches_file(tmp_path):
+    irf = HDUGroup("IRF", [image("AEFF")])
+    path = tmp_path / "f.fits"
+    HDUList([fits.PrimaryHDU(), HDUGroup("OBS", [events(), irf])]).writeto(path)
+
+    with fits.open(path) as raw, fitsgroups.open(path) as f:
+        for raw_table, group in [(raw[1], f["OBS"]), (raw[3], f["OBS"]["IRF"])]:
+            table = group.to_table_hdu()
+            assert table.header["EXTVER"] == raw_table.header["EXTVER"]
+            for col in raw_table.columns.names:
+                assert list(table.data[col]) == list(raw_table.data[col])
+
+
+def test_rewrite_with_checksums(tmp_path):
+    hdulist = HDUList([fits.PrimaryHDU(), HDUGroup("OBS", [events()])])
+    hdulist.writeto(tmp_path / "a.fits", checksum=True)
+
+    for checksum in (False, True):
+        out = tmp_path / f"b_{checksum}.fits"
+        with fitsgroups.open(tmp_path / "a.fits") as f:
+            # the old checksum is not copied to the regenerated table
+            assert "CHECKSUM" not in f["OBS"].to_table_hdu().header
+            f.writeto(out, checksum=checksum)
+        # checksum verification failures would be warnings -> errors here
+        with fits.open(out, checksum=True) as f:
+            assert ("CHECKSUM" in f[1].header) == checksum

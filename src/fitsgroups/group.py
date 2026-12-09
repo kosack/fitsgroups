@@ -46,6 +46,9 @@ _STRUCTURAL_KEYWORDS = {
     "EXTVER",
     "GRPNAME",
     "THEAP",
+    # checksums refer to the old table, astropy creates new ones if requested
+    "CHECKSUM",
+    "DATASUM",
 }
 _STRUCTURAL_PATTERN = re.compile(
     r"^T(TYPE|FORM|UNIT|NULL|SCAL|ZERO|DISP|DIM|BCOL)\d+$",
@@ -595,26 +598,47 @@ class HDUGroup(fits.BinTableHDU):
 
     # --- conversion to a grouping table ---
 
-    def to_table_hdu(
-        self,
-        positions: dict[int, int] | None = None,
-        extver: int | None = None,
-    ) -> fits.BinTableHDU:
+    def to_table_hdu(self) -> fits.BinTableHDU:
         """Build the grouping table describing the current members.
 
-        Parameters
-        ----------
-        positions : dict, optional
-            Mapping of ``id(hdu)`` to the HDU's position in the output file,
-            used for the MEMBER_POSITION column. Members without a known
-            position get a null value.
-        extver : int, optional
-            EXTVER (group ID) to give the table.
+        If the group is part of a `fitsgroups.HDUList`, the table is exactly
+        what `fitsgroups.HDUList.writeto` would write for the current state
+        of the hierarchy, including member positions and group IDs.
+
+        Otherwise (or if the group is part of several HDULists), positions
+        are unknown and MEMBER_POSITION is null (-1), except for external
+        members with a known position.
 
         Returns
         -------
         astropy.io.fits.BinTableHDU
             A plain binary table HDU following the grouping convention.
+        """
+        # local import to avoid circular imports
+        from .hdulist import HDUList
+
+        roots = self._roots()
+        if len(roots) == 1 and isinstance(roots[0], HDUList):
+            _, positions, group_ids = roots[0]._layout()
+        else:
+            positions, group_ids = {}, {}
+        return self._to_table_hdu(positions, group_ids)
+
+    def _to_table_hdu(
+        self,
+        positions: dict[int, int],
+        group_ids: dict[int, int],
+    ) -> fits.BinTableHDU:
+        """Build the grouping table for the given file layout.
+
+        Parameters
+        ----------
+        positions : dict
+            Mapping of ``id(hdu)`` to the HDU's position in the output file.
+            Members without a known position get a null value.
+        group_ids : dict
+            Mapping of ``id(group)`` to the group ID (EXTVER) of each group,
+            used for this table's EXTVER and the MEMBER_VERSION of sub-groups.
         """
         positions = positions or {}
         xtension, extname, extver_col, position, location, uri_type = (
@@ -628,7 +652,10 @@ class HDUGroup(fits.BinTableHDU):
         for member in self._members:
             xtension.append(_member_xtension(member))
             extname.append(_member_extname(member))
-            extver_col.append(_member_extver(member))
+            if isinstance(member, HDUGroup) and id(member) in group_ids:
+                extver_col.append(group_ids[id(member)])
+            else:
+                extver_col.append(_member_extver(member))
             if isinstance(member, ExternalMember):
                 pos = member.position
                 location.append(member.location)
@@ -678,6 +705,7 @@ class HDUGroup(fits.BinTableHDU):
         table = fits.BinTableHDU.from_columns(columns, nrows=len(self._members))
         header = table.header
         header["EXTNAME"] = (GROUPING_EXTNAME, "This table contains a group")
+        extver = group_ids.get(id(self), self._header.get("EXTVER"))
         if extver is not None:
             header["EXTVER"] = (extver, "The ID number of this group")
         if self.name:

@@ -224,6 +224,55 @@ class HDUList(fits.HDUList):
         values (group IDs), starting at 1, and the ``GRPIDn`` keywords of all
         member HDUs are updated in place.
         """
+        flat, positions, group_ids = self._layout()
+
+        for pos, hdu in enumerate(flat[1:], start=1):
+            if isinstance(hdu, fits.PrimaryHDU):
+                raise ValueError(
+                    f"PrimaryHDU {hdu.name!r} would be written at position {pos},"
+                    " a PrimaryHDU can only be the first HDU of the file",
+                )
+
+        # headers may have been changed after the HDUs were added
+        check_unique(flat)
+
+        groups = [hdu for hdu in flat if isinstance(hdu, HDUGroup)]
+        for group in groups:
+            group.header["EXTVER"] = (
+                group_ids[id(group)],
+                "The ID number of this group",
+            )
+
+        parents = defaultdict(list)
+        for group in groups:
+            for member in group._members:
+                if isinstance(member, ExternalMember):
+                    continue
+                ids = parents[id(member)]
+                if group_ids[id(group)] not in ids:
+                    ids.append(group_ids[id(group)])
+
+        result = []
+        for hdu in flat:
+            set_group_ids(hdu.header, parents.get(id(hdu), []))
+            if isinstance(hdu, HDUGroup):
+                hdu = hdu._to_table_hdu(positions, group_ids)
+            result.append(hdu)
+
+        return fits.HDUList(result)
+
+    def _layout(self) -> tuple[list, dict[int, int], dict[int, int]]:
+        """Compute how the hierarchy is laid out in a file, without side effects.
+
+        Returns
+        -------
+        flat : list
+            The HDUs in file order, groups are followed by their members.
+        positions : dict
+            Mapping of ``id(hdu)`` to the position in the file.
+        group_ids : dict
+            Mapping of ``id(group)`` to the group ID (EXTVER) of each group.
+        """
         flat = []
         positions = {}
 
@@ -242,40 +291,9 @@ class HDUList(fits.HDUList):
         for hdu in self:
             visit(hdu)
 
-        for pos, hdu in enumerate(flat[1:], start=1):
-            if isinstance(hdu, fits.PrimaryHDU):
-                raise ValueError(
-                    f"PrimaryHDU {hdu.name!r} would be written at position {pos},"
-                    " a PrimaryHDU can only be the first HDU of the file",
-                )
-
-        # headers may have been changed after the HDUs were added
-        check_unique(flat)
-
         groups = [hdu for hdu in flat if isinstance(hdu, HDUGroup)]
-        group_ids = {}
-        for extver, group in enumerate(groups, 1):
-            group_ids[id(group)] = extver
-            # needed so that parent groups reference the right MEMBER_VERSION
-            group.header["EXTVER"] = (extver, "The ID number of this group")
-
-        parents = defaultdict(list)
-        for group in groups:
-            for member in group._members:
-                if isinstance(member, ExternalMember):
-                    continue
-                ids = parents[id(member)]
-                if group_ids[id(group)] not in ids:
-                    ids.append(group_ids[id(group)])
-
-        result = []
-        for hdu in flat:
-            set_group_ids(hdu.header, parents.get(id(hdu), []))
-            if isinstance(hdu, HDUGroup):
-                hdu = hdu.to_table_hdu(positions=positions, extver=group_ids[id(hdu)])
-            result.append(hdu)
-
-        return fits.HDUList(result)
+        group_ids = {id(group): extver for extver, group in enumerate(groups, 1)}
+        return flat, positions, group_ids
 
     # --- I/O ---
 
