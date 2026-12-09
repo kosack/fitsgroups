@@ -608,3 +608,27 @@ def test_info_shows_filename(tmp_path, capsys):
     # group IDs from the file are shown
     assert re.search(r"IRFS\s+2\s+HDUGroup", out)
     assert "1.1.0" in out
+
+
+def test_nested_group_added_after_creation(tmp_path):
+    """Sub-group appended to a group that is already in the HDUList."""
+    hdulist = HDUList([fits.PrimaryHDU(), HDUGroup("Observation")])
+    observation = hdulist["Observation"]
+    observation.append(events())
+    observation.append(HDUGroup(name="sub"))
+    observation["sub"].append(events(name="EV2"))
+
+    path = tmp_path / "nested.fits"
+    hdulist.writeto(path)
+
+    with fits.open(path) as f:
+        assert [h.name for h in f] == [
+            "PRIMARY",
+            "GROUPING",
+            "EVENTS",
+            "GROUPING",
+            "EV2",
+        ]
+
+    with fitsgroups.open(path) as f:
+        assert f["Observation"]["sub"]["EV2"].name == "EV2"
