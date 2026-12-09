@@ -143,8 +143,9 @@ class HDUList(fits.HDUList):
             summary is returned as a list of tuples instead. Writes to
             ``sys.stdout`` by default.
         recursive : bool
-            If True, also list the members of all groups, indented below
-            their group. Members are numbered by their path in the
+            If True (the default), also list the members of all groups,
+            indented below their group. If False, only list the top level,
+            with the same output as `astropy.io.fits.HDUList.info`. Members are numbered by their path in the
             hierarchy, e.g. ``1.2.0`` is the first member of the third member
             of the HDU with index 1. External members are listed with their
             location, without opening their files.

@@ -565,21 +565,23 @@ def test_info_not_recursive_matches_astropy():
     hdus = [fits.PrimaryHDU(), image("SKY"), events()]
     expected, actual = io.StringIO(), io.StringIO()
     fits.HDUList(hdus).info(expected)
-    HDUList(hdus).info(actual)
+    HDUList(hdus).info(actual, recursive=False)
     assert actual.getvalue() == expected.getvalue()
-    assert HDUList(hdus).info(output=False) == fits.HDUList(hdus).info(output=False)
+    expected_rows = fits.HDUList(hdus).info(output=False)
+    assert HDUList(hdus).info(output=False, recursive=False) == expected_rows
 
 
 def test_info_recursive():
     hdulist = _info_hierarchy()
 
     out = io.StringIO()
-    hdulist.info(out)
+    hdulist.info(out, recursive=False)
     lines = out.getvalue().splitlines()
     assert len(lines) == 2 + 3  # filename, header, top level only
 
+    # recursive is the default
     out = io.StringIO()
-    hdulist.info(out, recursive=True)
+    hdulist.info(out)
     lines = out.getvalue().splitlines()
     numbers = [line.split()[0] for line in lines[2:]]
     assert numbers == ["0", "1", "1.0", "1.1", "1.1.0", "1.2", "2"]
