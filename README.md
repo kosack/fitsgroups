@@ -44,6 +44,15 @@ How the file is written:
   that belongs to several groups is written only once.
 * Members are identified both by position and by their XTENSION, EXTNAME and
   EXTVER values. Grouping tables get consecutive EXTVER values (group IDs).
+* As the convention requires, the combination of EXTNAME and EXTVER must be
+  unique within a file. A `DuplicateHDUError` is raised when an HDU is added
+  to a group or `HDUList` and another HDU of the same hierarchy already has
+  the same name and version. For example, two observation groups that each
+  contain an `EVENTS` table must give them different EXTVERs. Names are
+  compared case-insensitively. The check runs again on `writeto`, to catch
+  headers that were changed after the HDU was added. Files from other software
+  that break this rule can still be read, but must be fixed before they can
+  be written again.
 * Writing adds `GRPIDn` keywords to the member headers, as the convention
   recommends. This modifies the member HDUs in place.
 

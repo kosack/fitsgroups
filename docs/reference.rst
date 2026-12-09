@@ -17,4 +17,6 @@ API Reference
 .. autoclass:: ExternalMember
    :members:
 
+.. autoclass:: DuplicateHDUError
+
 .. autoclass:: GroupingWarning
