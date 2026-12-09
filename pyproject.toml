@@ -167,7 +167,7 @@ skip = "*.fits,*.fits.fz"
 
 [tool.pixi.workspace]
 channels = ['conda-forge']
-platforms = ['osx-64']
+platforms = ['osx-64', "osx-arm64", "linux-64", "win-64"]
 
 [tool.pixi.pypi-dependencies]
 fitsgroups = { path = ".", editable = true }
