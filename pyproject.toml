@@ -21,8 +21,8 @@ dependencies = [
 dynamic = ["version"]
 
 [project.urls]
-repository = "https://gitlab.cta-observatory.org/kosack/fitsgroups"
-documentation = "http://kosack.gitlab-pages.cta-observatory.org/fitsgroups"
+repository = "https://github.com/kosack/fitsgroups"
+documentation = "https://kosack.github.io/fitsgroups"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -36,7 +36,6 @@ test = [
 doc = [
   "sphinx",
   "numpydoc",
-  "ctao-sphinx-theme~=0.1.2",
   "sphinx-changelog",
 ]
 dev = [
@@ -61,7 +60,7 @@ underlines = ["-", "~", "^"]
 # Let towncrier create proper links to the merged MR.
 # By default, towncrier connects everything to issues.
 # We rather want to connect it to merge request
-issue_format = "`!{issue} <https://gitlab.cta-observatory.org/kosack/fitsgroups/-/merge_requests/{issue}>`__"
+#issue_format = "`!{issue} <https://gitlab.cta-observatory.org/kosack/fitsgroups/-/merge_requests/{issue}>`__"
 
 [tool.towncrier.fragment.feature]
     name = "New Features"
